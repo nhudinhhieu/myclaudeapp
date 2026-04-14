@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎡 LuckySpin - Vòng Quay May Mắn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hiệu ứng confetti (được tạo bằng JavaScript) -->
+  <div id="confetti-container"></div>
+
+  <div class="app-container">
+
+    <!-- Tiêu đề -->
+    <header class="header">
+      <h1>🎡 LUCKY<span>SPIN</span></h1>
+      <p class="header-sub">✦ Vòng Quay May Mắn ✦</p>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="main">
+
+      <!-- Vòng quay -->
+      <div class="wheel-section">
+        <div class="pointer-wrap">
+          <div class="pointer">▼</div>
+        </div>
+        <canvas id="wheelCanvas" width="440" height="440"></canvas>
+      </div>
+
+      <!-- Form nhập thông tin + danh sách giải -->
+      <div class="form-section">
+        <h2>Thông Tin Khách Hàng</h2>
+
+        <div class="form-group">
+          <label for="customerName">Họ và Tên</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Nhập tên khách hàng..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Số Điện Thoại</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Nhập số điện thoại..."
+            autocomplete="off"
+          />
+        </div>
+
+        <button id="spinBtn" class="spin-btn">
+          🎰 QUAY NGAY!
+        </button>
+
+        <!-- Giải thưởng còn lại -->
+        <div class="prize-list">
+          <h3>📦 Giải Thưởng Còn Lại</h3>
+          <div id="prizeInventory">
+            <div class="loading">Đang tải...</div>
+          </div>
+        </div>
+
+        <!-- Link admin -->
+        <div class="admin-link">
+          <a href="/admin.html" target="_blank">⚙️ Trang quản trị</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal hiển thị kết quả -->
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="result-icon" id="resultIcon"></div>
+      <h2 class="congrats-title">🎉 Chúc Mừng!</h2>
+      <p class="result-customer" id="resultCustomer"></p>
+      <p class="result-label">Bạn đã trúng thưởng:</p>
+      <div class="prize-display" id="resultPrize"></div>
+      <button id="closeModal" class="close-btn">Tuyệt Vời! 🎊</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

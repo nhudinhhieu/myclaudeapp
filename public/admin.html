@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚙️ LuckySpin - Admin</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg:      #06061a;
+      --card:    #111130;
+      --accent:  #f5a623;
+      --accent2: #e91e8c;
+      --text:    #ffffff;
+      --muted:   #8888bb;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      background: linear-gradient(135deg, #1a1040, #0e0e28);
+      border-bottom: 1px solid rgba(245,166,35,0.2);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .header-left h1 span { color: var(--accent); }
+
+    .header-left p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-export {
+      background: linear-gradient(135deg, #f5a623, #e91e8c);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(245,166,35,0.4);
+    }
+
+    .btn-refresh {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-reset {
+      background: rgba(239, 68, 68, 0.12);
+      color: #ff6b6b;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+
+    .btn-back {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* ---- LAYOUT ---- */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ---- INVENTORY CARDS ---- */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .inv-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: opacity 0.3s;
+    }
+
+    .inv-card.exhausted {
+      opacity: 0.35;
+    }
+
+    .inv-card .inv-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .inv-card .inv-name {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .inv-card .inv-qty {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .inv-card.exhausted .inv-qty {
+      color: #555;
+    }
+
+    .inv-card .inv-label {
+      font-size: 0.7rem;
+      color: #555;
+      margin-top: 3px;
+    }
+
+    /* ---- STATS BAR ---- */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-chip .s-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-chip .s-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ---- RESULTS TABLE ---- */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    #searchInput {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      width: 220px;
+    }
+
+    #searchInput::placeholder { color: rgba(255,255,255,0.25); }
+    #searchInput:focus { border-color: var(--accent); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 12px 18px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody td {
+      padding: 13px 18px;
+      font-size: 0.92rem;
+    }
+
+    .td-num {
+      color: var(--muted);
+      font-size: 0.8rem;
+      width: 50px;
+    }
+
+    .td-prize {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .td-time {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    #emptyState {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    #emptyState .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+    /* ---- TOAST ---- */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #22C55E;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+      transition: transform 0.35s cubic-bezier(0.18,0.89,0.32,1.28);
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .header { padding: 16px; }
+      #searchInput { width: 160px; }
+      tbody td { padding: 10px 12px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>🎡 LUCKY<span>SPIN</span></h1>
+      <p>⚙️ TRANG QUẢN TRỊ</p>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="btn btn-back">← Trang chính</a>
+      <button class="btn btn-refresh" onclick="loadAll()">🔄 Làm mới</button>
+      <button class="btn btn-export" onclick="exportCSV()">📥 Xuất CSV</button>
+      <button class="btn btn-reset"  onclick="confirmReset()">🗑 Reset</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- KHO GIẢI THƯỞNG -->
+    <p class="section-title">📦 Kho Giải Thưởng</p>
+    <div class="inventory-grid" id="inventoryGrid">
+      <!-- Được tạo bằng JS -->
+    </div>
+
+    <!-- THỐNG KÊ NHANH -->
+    <div class="stats-bar" id="statsBar">
+      <!-- Được tạo bằng JS -->
+    </div>
+
+    <!-- BẢNG KẾT QUẢ -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <h2>📋 Danh Sách Trúng Thưởng</h2>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="🔍 Tìm tên / SĐT..."
+          oninput="filterTable()"
+        />
+      </div>
+
+      <div id="tableContainer">
+        <div id="emptyState">
+          <div class="empty-icon">🎲</div>
+          <p>Chưa có kết quả nào</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"></div>
+
+  <script>
+    let allResults = [];
+
+    // ---- TẢI DỮ LIỆU ----
+    async function loadAll() {
+      await Promise.all([loadInventory(), loadResults()]);
+    }
+
+    async function loadInventory() {
+      try {
+        const res    = await fetch('/api/prizes');
+        const prizes = await res.json();
+        renderInventory(prizes);
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadResults() {
+      try {
+        const res  = await fetch('/api/results');
+        allResults = await res.json();
+        renderStats();
+        renderTable(allResults);
+      } catch (e) { console.error(e); }
+    }
+
+    // ---- RENDER KHO GIẢI ----
+    function renderInventory(prizes) {
+      const grid = document.getElementById('inventoryGrid');
+      grid.innerHTML = prizes.map(p => {
+        const qty = p.quantity === -1 ? '∞' : p.quantity.toLocaleString('vi-VN');
+        return `
+          <div class="inv-card ${p.available ? '' : 'exhausted'}">
+            <div class="inv-icon">${p.icon}</div>
+            <div class="inv-name">${p.name}</div>
+            <div class="inv-qty" style="color:${p.available ? p.color : '#555'}">${qty}</div>
+            <div class="inv-label">${p.available ? 'còn lại' : '— hết —'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---- THỐNG KÊ ----
+    function renderStats() {
+      const total   = allResults.length;
+      const today   = allResults.filter(r => {
+        const d = new Date(r.id);
+        const n = new Date();
+        return d.toDateString() === n.toDateString();
+      }).length;
+
+      // Giải phổ biến nhất
+      const prizeCount = {};
+      allResults.forEach(r => prizeCount[r.prize] = (prizeCount[r.prize] || 0) + 1);
+      const topPrize = Object.entries(prizeCount).sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat-chip">
+          <span class="s-val">${total}</span>
+          <span class="s-label">Tổng lượt quay</span>
+        </div>
+        <div class="stat-chip">
+          <span class="s-val">${today}</span>
+          <span class="s-label">Hôm nay</span>
+        </div>
+        ${topPrize ? `
+        <div class="stat-chip">
+          <span class="s-val" style="font-size:1.1rem">${topPrize[0]}</span>
+          <span class="s-label">Giải quay nhiều nhất (${topPrize[1]} lần)</span>
+        </div>` : ''}
+      `;
+    }
+
+    // ---- RENDER BẢNG ----
+    function renderTable(data) {
+      const container = document.getElementById('tableContainer');
+
+      if (data.length === 0) {
+        container.innerHTML = `
+          <div id="emptyState">
+            <div class="empty-icon">🎲</div>
+            <p>Chưa có kết quả nào</p>
+          </div>`;
+        return;
+      }
+
+      const rows = data.map((r, i) => `
+        <tr>
+          <td class="td-num">${data.length - i}</td>
+          <td><strong>${escHtml(r.name)}</strong></td>
+          <td>${escHtml(r.phone)}</td>
+          <td class="td-prize">${r.icon} ${escHtml(r.prize)}</td>
+          <td class="td-time">${escHtml(r.time)}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ và Tên</th>
+              <th>Số Điện Thoại</th>
+              <th>Giải Thưởng</th>
+              <th>Thời Gian</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    // ---- TÌM KIẾM ----
+    function filterTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!q) {
+        renderTable(allResults);
+        return;
+      }
+      const filtered = allResults.filter(r =>
+        r.name.toLowerCase().includes(q) ||
+        r.phone.toLowerCase().includes(q) ||
+        r.prize.toLowerCase().includes(q)
+      );
+      renderTable(filtered);
+    }
+
+    // ---- XUẤT CSV ----
+    function exportCSV() {
+      if (allResults.length === 0) {
+        showToast('⚠️ Chưa có dữ liệu để xuất!', '#F97316');
+        return;
+      }
+
+      const headers = ['STT', 'Họ và Tên', 'Số Điện Thoại', 'Giải Thưởng', 'Thời Gian'];
+      const rows    = allResults.map((r, i) => [
+        allResults.length - i,
+        r.name,
+        r.phone,
+        r.prize,
+        r.time,
+      ]);
+
+      const csv  = [headers, ...rows]
+        .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      // BOM UTF-8 để Excel hiện đúng tiếng Việt
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = `luckyspin_${new Date().toLocaleDateString('vi-VN').replace(/\//g, '-')}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      showToast('✅ Đã xuất file CSV thành công!');
+    }
+
+    // ---- RESET ----
+    async function confirmReset() {
+      const ok = confirm(
+        '⚠️ BẠN CÓ CHẮC MUỐN RESET?\n\n' +
+        'Hành động này sẽ:\n' +
+        '• Xóa toàn bộ lịch sử kết quả\n' +
+        '• Khôi phục số lượng giải về ban đầu\n\n' +
+        'Không thể hoàn tác. Tiếp tục?'
+      );
+      if (!ok) return;
+
+      try {
+        const res  = await fetch('/api/reset', { method: 'POST' });
+        const data = await res.json();
+        showToast('✅ ' + data.message);
+        await loadAll();
+      } catch (e) {
+        showToast('❌ Lỗi khi reset!', '#EF4444');
+      }
+    }
+
+    // ---- TOAST ----
+    function showToast(msg, color = '#22C55E') {
+      const t   = document.getElementById('toast');
+      t.textContent    = msg;
+      t.style.background = color;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // ---- ESCAPE HTML (bảo vệ XSS) ----
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ---- KHỞI ĐỘNG ----
+    loadAll();
+  </script>
+
+</body>
+</html>

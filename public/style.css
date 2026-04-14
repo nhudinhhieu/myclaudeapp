@@ -1,0 +1,466 @@
+/* ============================================================
+   LuckySpin - Stylesheet
+   Phong cách: Tối màu + màu sắc rực rỡ cho sự kiện
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg:         #06061a;
+  --card:       #111130;
+  --card2:      #0e0e28;
+  --accent:     #f5a623;
+  --accent2:    #e91e8c;
+  --text:       #ffffff;
+  --muted:      #8888bb;
+  --radius:     18px;
+  --shadow:     0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ===================== BASE ===================== */
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 10%,  rgba(233, 30, 140, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 90% 90%,  rgba(88,  28, 220, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 50% 50%,  rgba(6, 182, 212, 0.05)  0%, transparent 70%);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===================== CONFETTI ===================== */
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0)      rotate(0deg);   opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(105vh)  rotate(720deg); opacity: 0; }
+}
+
+/* ===================== HEADER ===================== */
+.header {
+  text-align: center;
+  padding: 36px 20px 16px;
+}
+
+.header h1 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(245, 166, 35, 0.7),
+    0 0 60px rgba(245, 166, 35, 0.3);
+}
+
+.header h1 span {
+  color: var(--accent);
+  text-shadow:
+    0 0 20px rgba(245, 166, 35, 1),
+    0 0 60px rgba(245, 166, 35, 0.5);
+}
+
+.header-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* ===================== LAYOUT ===================== */
+.app-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.main {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* ===================== WHEEL ===================== */
+.wheel-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pointer-wrap {
+  position: relative;
+  z-index: 10;
+  height: 0;           /* zero-height so it sits above the canvas */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.pointer {
+  font-size: 2.8rem;
+  line-height: 1;
+  color: #fff;
+  filter:
+    drop-shadow(0 0 6px gold)
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+  transform: translateY(14px); /* overlaps the canvas top */
+  animation: pointerPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pointerPulse {
+  0%, 100% { transform: translateY(14px) scale(1);    }
+  50%       { transform: translateY(10px) scale(1.08); }
+}
+
+#wheelCanvas {
+  display: block;
+  /* Responsive: scale down on small screens */
+  width:  min(440px, 90vw);
+  height: min(440px, 90vw);
+  border-radius: 50%;
+  box-shadow:
+    0 0  50px rgba(245, 166, 35, 0.35),
+    0 0 120px rgba(245, 166, 35, 0.15),
+    0 24px 60px rgba(0, 0, 0, 0.7);
+  margin-top: 6px;
+}
+
+/* ===================== FORM PANEL ===================== */
+.form-section {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 340px;
+  box-shadow: var(--shadow);
+}
+
+.form-section h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.form-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18);
+}
+
+/* ===================== SPIN BUTTON ===================== */
+.spin-btn {
+  width: 100%;
+  padding: 17px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #f5a623 0%, #e91e8c 100%);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 24px rgba(245, 166, 35, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine effect */
+.spin-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: skewX(-20deg);
+  transition: left 0.4s;
+}
+
+.spin-btn:hover:not(:disabled)::after {
+  left: 120%;
+}
+
+.spin-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(245, 166, 35, 0.6);
+}
+
+.spin-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.spin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===================== PRIZE INVENTORY ===================== */
+.prize-list {
+  margin-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 20px;
+}
+
+.prize-list h3 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.loading {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 0;
+}
+
+#prizeInventory {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.prize-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 0.9rem;
+  transition: opacity 0.3s;
+}
+
+.prize-item .p-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.prize-item .p-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.prize-item .p-qty {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.prize-item.exhausted {
+  opacity: 0.3;
+}
+
+.prize-item.exhausted .p-qty {
+  color: #666;
+}
+
+/* ===================== ADMIN LINK ===================== */
+.admin-link {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.admin-link a {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.admin-link a:hover {
+  opacity: 1;
+}
+
+/* ===================== RESULT MODAL ===================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, #1a1040 0%, #0f0e2a 100%);
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  border-radius: 28px;
+  padding: 48px 40px 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  box-shadow:
+    0 0  60px rgba(245, 166, 35, 0.25),
+    0 30px 80px rgba(0, 0, 0, 0.8);
+  animation: modalPop 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+
+@keyframes modalPop {
+  0%   { transform: scale(0.4) translateY(40px); opacity: 0; }
+  100% { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+.result-icon {
+  font-size: 5rem;
+  line-height: 1;
+  margin-bottom: 14px;
+  animation: iconDrop 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) 0.2s both;
+}
+
+@keyframes iconDrop {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+.congrats-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(245, 166, 35, 0.7);
+  margin-bottom: 10px;
+}
+
+.result-customer {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.prize-display {
+  background: rgba(245, 166, 35, 0.1);
+  border: 2px solid rgba(245, 166, 35, 0.5);
+  border-radius: 14px;
+  padding: 18px 28px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 28px;
+  text-shadow: 0 0 14px rgba(245, 166, 35, 0.5);
+  letter-spacing: 1px;
+}
+
+.close-btn {
+  background: linear-gradient(135deg, #f5a623 0%, #e91e8c 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 15px 36px;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(245, 166, 35, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.close-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(245, 166, 35, 0.65);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 860px) {
+  .main {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header h1 { letter-spacing: 3px; }
+  .form-section { width: 100%; max-width: 440px; }
+  .modal-content { padding: 36px 24px 30px; }
+  .congrats-title { font-size: 1.6rem; }
+}
